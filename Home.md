@@ -1,3 +1,3 @@
 Welcome to the power-equalizer wiki!
 
-- legacy canister migration
+- [legacy canister migration](canister-migration)
