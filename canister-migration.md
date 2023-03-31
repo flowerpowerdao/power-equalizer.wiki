@@ -12,7 +12,10 @@
 - push data to a staging deployment of a power equaliser canister using the methods exposed through the env variables (includes assets)
 - run test suite that makes sure data is consistent 
 ## production
-- extract the data (should we disable transfers/trading first?)
+- extract the data 
+  - should we disable transfers/trading first?
+  - what about outstanding disbursements?
+  - what about the cap `rootBucketId`
 - stop the canister
 - reinstall power equaliser code
 - run migration scripts
