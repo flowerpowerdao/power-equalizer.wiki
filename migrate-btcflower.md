@@ -1,16 +1,16 @@
-### `_registryState : [(TokenIndex, AccountIdentifier)]`
+### ✅ `_registryState : [(TokenIndex, AccountIdentifier)]` -> `registry : [(TokenIndex, AccountIdentifier)]`
 - mapping from token index to owner
 
-### `_tokenMetadataState : [(TokenIndex, Metadata)]` 
+### ✅ `_tokenMetadataState : [(TokenIndex, Metadata)]` -> `tokenMetadata : [(TokenIndex, Metadata)]`
 - mapping from token index to metadata, always `#nonfungible : {
       metadata : ?Blob;
     };`  
 - metadata encodes the corresponding asset as the index of the asset in `_assets` ( `0` index belongs to placeholder, so it's `tokenIndex + 1`)
 
-### `_ownersState : [(AccountIdentifier, [TokenIndex])]`
+### ✅ `_ownersState : [(AccountIdentifier, [TokenIndex])]` -> `owners : [(AccountIdentifier, [TokenIndex])]`
 - mapping from account identifier to owned tokens 
 
-### `_tokenListingState : [(TokenIndex, Listing)]`
+### 🚨 `_tokenListingState : [(TokenIndex, Listing)]` -> `tokenListing : [(TokenIndex, Listing)]`
 - all listings
 ```
   type Listing = {
@@ -19,8 +19,18 @@
     locked : ?Time;
   };
 ```
+---
+```
+  public type Listing = {
+    seller : Principal;
+    price : Nat64;
+    locked : ?Time;
+    sellerFrontend : ?Text;
+    buyerFrontend : ?Text;
+  };
+```
 
-### `_tokenSettlementState : [(TokenIndex, Settlement)]`
+### 🚨 `_tokenSettlementState : [(TokenIndex, Settlement)]` -> `tokenSettlement : [(TokenIndex, Settlement)]`
 - when a user locks a token, a settlement is created and the account the ICP has to be sent to returned
 - on settlement, the entry is removed
 ```
@@ -31,18 +41,30 @@ type Settlement = {
     buyer : AccountIdentifier;
   };
 ```
+---
+```
+  public type Settlement = {
+    seller : Principal;
+    price : Nat64;
+    subaccount : SubAccount;
+    buyer : AccountIdentifier;
+    sellerFrontend : ?Text;
+    buyerFrontend : ?Text;
+  };
+```
 
-### `_paymentsState : [(Principal, [SubAccount])]`
+### ❌ `_paymentsState : [(Principal, [SubAccount])]`
 - related to escrow payments, not needed for power equalizer
 
-### `_refundsState : [(Principal, [SubAccount])]`
+### ❌ `_refundsState : [(Principal, [SubAccount])]`
 - not used
 
-### `_usedPaymentAddressess : [(AccountIdentifier, Principal, SubAccount)]`
+### ❌ `_usedPaymentAddressess : [(AccountIdentifier, Principal, SubAccount)]`
 - related to escrow payments, not needed for power equalizer
 
-### `_transactions : [Transaction]`
+### 🚨 `_transactions : [Transaction]` -> `transactionChunk : [Transaction]`
 - record of all transactions
+- when loading the chunks, we have to provide a `transactionCount` 
 ```
   type Transaction = {
     token : TokenIdentifier;
@@ -53,18 +75,20 @@ type Settlement = {
   };
 ```
 
-### `_supply : Balance`
+### ✅ `_supply : Balance` -> `supply : Balance`
 - total collection size
 
-### `_minter : Principal`
+### ❌ `_minter : Principal`
 - canister deployer
 
-### `_nextTokenId : TokenIndex`
+### ✅ `_nextTokenId : TokenIndex` -> `nextTokenId : TokenIndex`
 - used for minting
 
-### `_assets : [Asset]`
+### 🚨 `_assets : [Asset]` -> `assets : [Asset]`
 - all the assets in this collection
 - each token maps to an asset
+- btcflower has a `highres` key, we either have to manually add that (bad) or ignore it (also bad)
+- we could just point people to the asset caniste to retrieve the high res
 ```
   type Asset = {
     name : Text;
@@ -74,14 +98,24 @@ type Settlement = {
     payload : File;
   };
 ```
+---
+```
+  public type Asset = {
+    name : Text;
+    thumbnail : ?File;
+    metadata : ?File;
+    payload : File;
+  };
+```
 
-### `isShuffled : Bool`
+### ✅ `isShuffled : Bool` -> `isShuffled : Bool`
 - has the collection been revealed yet
 
-### `_saleTransactions : [SaleTransaction]`
+### 🚨 `_saleTransactions : [SaleTransaction]` -> `saleTransactionChunk : [SaleTransaction]`
 - only transactions that occurred during sale
-- because of batch sale `tokens` is an array (only difference to `transactions`
-- 
+- because of batch sale `tokens` is an array (only difference to `transactions`)
+- when loading the chunks, we have to provide a `saleTransactionCount` 
+
 ```
   type SaleTransaction = {
     tokens : [TokenIndex];
@@ -92,17 +126,17 @@ type Settlement = {
   };
 ```
 
-### `_salesSettlementsState : [(AccountIdentifier, Sale)]`
+### ✅ `_salesSettlementsState : [(AccountIdentifier, Sale)]` -> `salesSettlements : [(AccountIdentifier, Sale)]`
 - irrelevant because sale is over
 
-### `_failedSales : [(AccountIdentifier, SubAccount)]`
+###  ✅ `_failedSales : [(AccountIdentifier, SubAccount)]` -> `failedSales : [(AccountIdentifier, SubAccount)]`
 - irrelevant because sale is over
 
-### `_tokensForSale : [TokenIndex]`
+###  ✅ `_tokensForSale : [TokenIndex]` -> `tokensForSale : [TokenIndex]`
 - irrelevant because sale is over
 
-### `_soldIcp : Nat64`
-- irrelevant because sale is over and not being used in the canister
+### ✅ `_soldIcp : Nat64` -> `soldIcp : Nat64`
+- irrelevant because sale is over 
 
-### `_whitelist : [AccountIdentifier]`
+### ✅ `_whitelist : [AccountIdentifier]` -> `[(Nat64, AccountIdentifier, WhitelistSlot)]`
 - irrelevant because sale is over
