@@ -1,16 +1,16 @@
-### ✅ `_registryState : [(TokenIndex, AccountIdentifier)]` -> `registry : [(TokenIndex, AccountIdentifier)]`
+### ✅ ~~`_registryState : [(TokenIndex, AccountIdentifier)]` -> `registry : [(TokenIndex, AccountIdentifier)]`~~
 - mapping from token index to owner
 
-### ✅ `_tokenMetadataState : [(TokenIndex, Metadata)]` -> `tokenMetadata : [(TokenIndex, Metadata)]`
+### ✅ ~~`_tokenMetadataState : [(TokenIndex, Metadata)]` -> `tokenMetadata : [(TokenIndex, Metadata)]`~~
 - mapping from token index to metadata, always `#nonfungible : {
       metadata : ?Blob;
     };`  
 - metadata encodes the corresponding asset as the index of the asset in `_assets` ( `0` index belongs to placeholder, so it's `tokenIndex + 1`)
 
-### ✅ `_ownersState : [(AccountIdentifier, [TokenIndex])]` -> `owners : [(AccountIdentifier, [TokenIndex])]`
+### ✅ ~~`_ownersState : [(AccountIdentifier, [TokenIndex])]` -> `owners : [(AccountIdentifier, [TokenIndex])]`~~
 - mapping from account identifier to owned tokens 
 
-### 🚨 `_tokenListingState : [(TokenIndex, Listing)]` -> `tokenListing : [(TokenIndex, Listing)]`
+### 🚨 ~~`_tokenListingState : [(TokenIndex, Listing)]` -> `tokenListing : [(TokenIndex, Listing)]`~~
 - all listings
 ```
   type Listing = {
@@ -30,7 +30,7 @@
   };
 ```
 
-### 🚨 `_tokenSettlementState : [(TokenIndex, Settlement)]` -> `tokenSettlement : [(TokenIndex, Settlement)]`
+### 🚨 ~~`_tokenSettlementState : [(TokenIndex, Settlement)]` -> `tokenSettlement : [(TokenIndex, Settlement)]`~~
 - when a user locks a token, a settlement is created and the account the ICP has to be sent to returned
 - on settlement, the entry is removed
 ```
@@ -53,16 +53,16 @@ type Settlement = {
   };
 ```
 
-### ❌ `_paymentsState : [(Principal, [SubAccount])]`
+### ~~❌ `_paymentsState : [(Principal, [SubAccount])]`~~
 - related to escrow payments, not needed for power equalizer
 
-### ❌ `_refundsState : [(Principal, [SubAccount])]`
+### ❌ ~~`_refundsState : [(Principal, [SubAccount])]`~~
 - not used
 
-### ❌ `_usedPaymentAddressess : [(AccountIdentifier, Principal, SubAccount)]`
+### ❌ ~~`_usedPaymentAddressess : [(AccountIdentifier, Principal, SubAccount)]`~~
 - related to escrow payments, not needed for power equalizer
 
-### 🚨 `_transactions : [Transaction]` -> `transactionChunk : [Transaction]`
+### 🚨 ~~`_transactions : [Transaction]` -> `transactionChunk : [Transaction]`~~
 - record of all transactions
 - when loading the chunks, we have to provide a `transactionCount` 
 ```
@@ -75,13 +75,13 @@ type Settlement = {
   };
 ```
 
-### ✅ `_supply : Balance` -> `supply : Balance`
+### ✅ ~~`_supply : Balance` -> `supply : Balance`~~
 - total collection size
 
-### ❌ `_minter : Principal`
+### ❌ ~~`_minter : Principal`~~
 - canister deployer
 
-### ✅ `_nextTokenId : TokenIndex` -> `nextTokenId : TokenIndex`
+### ✅ ~~`_nextTokenId : TokenIndex` -> `nextTokenId : TokenIndex`~~
 - used for minting
 
 ### 🚨 `_assets : [Asset]` -> `assets : [Asset]`
@@ -89,6 +89,7 @@ type Settlement = {
 - each token maps to an asset
 - btcflower has a `highres` key, we either have to manually add that (bad) or ignore it (also bad)
 - we could just point people to the asset caniste to retrieve the high res
+- instead of including the assets in the backup file, we will upload them after a successfull backup
 ```
   type Asset = {
     name : Text;
@@ -108,10 +109,10 @@ type Settlement = {
   };
 ```
 
-### ✅ `isShuffled : Bool` -> `isShuffled : Bool`
+### ~~✅ `isShuffled : Bool` -> `isShuffled : Bool`~~
 - has the collection been revealed yet
 
-### 🚨 `_saleTransactions : [SaleTransaction]` -> `saleTransactionChunk : [SaleTransaction]`
+### 🚨 ~~`_saleTransactions : [SaleTransaction]` -> `saleTransactionChunk : [SaleTransaction]`~~
 - only transactions that occurred during sale
 - because of batch sale `tokens` is an array (only difference to `transactions`)
 - when loading the chunks, we have to provide a `saleTransactionCount` 
@@ -126,17 +127,18 @@ type Settlement = {
   };
 ```
 
-### ✅ `_salesSettlementsState : [(AccountIdentifier, Sale)]` -> `salesSettlements : [(AccountIdentifier, Sale)]`
+### ✅ ~~`_salesSettlementsState : [(AccountIdentifier, Sale)]` -> `salesSettlements : [(AccountIdentifier, Sale)]`~~
 - irrelevant because sale is over
 
-###  ✅ `_failedSales : [(AccountIdentifier, SubAccount)]` -> `failedSales : [(AccountIdentifier, SubAccount)]`
+###  ✅ ~~`_failedSales : [(AccountIdentifier, SubAccount)]` -> `failedSales : [(AccountIdentifier, SubAccount)]`~~
 - irrelevant because sale is over
 
-###  ✅ `_tokensForSale : [TokenIndex]` -> `tokensForSale : [TokenIndex]`
-- irrelevant because sale is over
+###  ✅ ~~`_tokensForSale : [TokenIndex]` -> `tokensForSale : [TokenIndex]`~~
+- has to be `[]` if sale is over
 
-### ✅ `_soldIcp : Nat64` -> `soldIcp : Nat64`
-- irrelevant because sale is over 
+### ✅ ~~`_soldIcp : Nat64` -> `soldIcp : Nat64`~~
+- not used in BTC Flower, but used in power equalizer
+- has to be calculated from `saleTransactions`
 
-### ✅ `_whitelist : [AccountIdentifier]` -> `[(Nat64, AccountIdentifier, WhitelistSlot)]`
+### ✅ ~~`_whitelist : [AccountIdentifier]` -> `[(Nat64, AccountIdentifier, WhitelistSlot)]`~~
 - irrelevant because sale is over
