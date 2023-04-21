@@ -1,3 +1,12 @@
+## steps
+- make sure `Env.mo` contains the correct constants
+- deploy the canister with `restoreEnabled` set to true
+- run the restore script
+- upload the assets to the canister
+- set `restoreEnabled` to false and redeploy the canister
+- call `initCap`
+
+## stable state
 ### ✅ ~~`_registryState : [(TokenIndex, AccountIdentifier)]` -> `registry : [(TokenIndex, AccountIdentifier)]`~~
 - mapping from token index to owner
 
