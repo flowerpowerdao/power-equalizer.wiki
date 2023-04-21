@@ -4,6 +4,7 @@
 - deploy the canister with `restoreEnabled` set to true
 - run the restore script
 - upload the assets to the canister
+  - make sure production canister order is kept
 - set `restoreEnabled` to false and redeploy the canister
 - call `initCap`
 
