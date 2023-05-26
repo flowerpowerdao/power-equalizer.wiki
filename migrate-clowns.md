@@ -1,8 +1,9 @@
 ## backup production canister (`feature/backup-clowns`)
-- backup clowns state (`npm run clown-backup`)
-- backup asset order
-- deploy new canister with current `main` branch of clown repo
-- restore state backup to that canister
+[x] backup clowns state (`npm run clown-backup`)
+[x] backup asset order
+[x] deploy new canister (`npm run replica && npm run deploy`)
+[x] restore state backup to that canister
+  - `npm run restore -- --file 2023-05-26_19-11-05.json --pem "$(dfx identity export default)"`
 - backup again and compare the outcome to the first backup
 
 ## upgrade production canister (`main`)
