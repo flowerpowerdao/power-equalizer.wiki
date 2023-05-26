@@ -3,7 +3,8 @@
 - [x] backup asset order
 - [x] deploy new canister (`npm run replica && npm run deploy`)
 - [x] restore state backup to that canister (`npm run restore -- --file 2023-05-26_19-11-05.json --pem "$(dfx identity export default)"`)
-- [x] backup again and compare the outcome to the first backup (`npm run backup`)
+- [x] backup again (`npm run backup`)
+- [x] compare new backup with old backup (`npm run test-clown`, make sure file names in `test-clown.ts` are correct)
 
 ## upgrade production canister (`main`)
 - backup clowns state
