@@ -4,7 +4,7 @@
 - [x] deploy new canister (`npm run replica && npm run deploy`)
 - [x] restore state backup to that canister (`npm run restore -- --file 2023-05-26_19-11-05.json --pem "$(dfx identity export default)"`)
 - [x] backup local state (`npm run backup`)
-- [x] compare new backup with old backup (`npm run test-clown`, make sure file names in `test-clown.ts` are correct)
+- [x] compare local backup with production backup (`npm run test-clown`, make sure file names in `test-clown.ts` are correct)
 
 ## upgrade production canister (`clown-skateboards: main`)
 - backup clowns state
