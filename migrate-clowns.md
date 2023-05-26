@@ -14,4 +14,5 @@
 
 ## disaster recovery
 - install clean from main branch
-- recover canister from backup
+- recover canister from backup (set recover flag)
+- upload assets
