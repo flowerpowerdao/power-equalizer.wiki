@@ -11,7 +11,7 @@
 - [x] stop canister (`dfx canister --network ic stop production`)
 - [x] upgrade clowns canister (`DFX_MOC_PATH="$(vessel bin)/moc" dfx deploy --network ic --argument '(principal "2v5zm-uaaaa-aaaae-qaewa-cai")' production`)
 - start canister
-- backup state
+- backup state (`npm run backup -- --network ic --chunk-size 5000`)
 - compare state with first backup 
 
 ## disaster recovery (`main`)
