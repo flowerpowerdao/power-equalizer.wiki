@@ -15,4 +15,4 @@
 ## disaster recovery
 - install clean from main branch
 - recover canister from backup (set recover flag)
-- upload assets ( cant be parallelised to retain order)
+- upload assets, including placeholder ( cant be parallelised to retain order)
