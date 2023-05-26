@@ -1,5 +1,6 @@
 ## backup production canister
 - backup clowns state
+- backup asset order
 - deploy new canister with current `main` branch of clown repo
 - restore state backup to that canister
 - backup again and compare the outcome to the first backup
