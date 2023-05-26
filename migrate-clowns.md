@@ -9,7 +9,7 @@
 ## upgrade production canister (`clown-skateboards: main`)
 - [x] backup clowns state (`npm run clown-backup` in `power-equalizer: feature/backup-clowns`)
 - [x] stop canister (`dfx canister --network ic stop production`)
-- [x] upgrade clowns canister with current main branch of clown repo
+- [x] upgrade clowns canister (`DFX_MOC_PATH="$(vessel bin)/moc" dfx deploy --network ic --argument '(principal "2v5zm-uaaaa-aaaae-qaewa-cai")' production`)
 - start canister
 - backup state
 - compare state with first backup 
