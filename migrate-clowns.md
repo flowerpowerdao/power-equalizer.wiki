@@ -1,9 +1,9 @@
 ## backup production canister (`power-equalizer: feature/backup-clowns`)
-- [x] backup clowns state (`npm run clown-backup`)
+- [x] backup production clowns state (`npm run clown-backup`)
 - [x] backup asset order
 - [x] deploy new canister (`npm run replica && npm run deploy`)
 - [x] restore state backup to that canister (`npm run restore -- --file 2023-05-26_19-11-05.json --pem "$(dfx identity export default)"`)
-- [x] backup again (`npm run backup`)
+- [x] backup local state (`npm run backup`)
 - [x] compare new backup with old backup (`npm run test-clown`, make sure file names in `test-clown.ts` are correct)
 
 ## upgrade production canister (`clown-skateboards: main`)
