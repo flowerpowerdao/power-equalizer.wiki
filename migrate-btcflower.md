@@ -5,8 +5,7 @@
 - run the restore script
 - upload the assets to the canister
   - make sure production canister order is kept
-  - `getTokens` returns the correct mapping. the `tokenid+1` is the index where the corresponding NFT should be stored
-  - remove 
+  - `getTokens` returns the correct mapping. the `tokenid` (we removed the placeholder logic) is the index where the corresponding NFT should be stored
 - set `restoreEnabled` to false and redeploy the canister
 - call `initCap`
 
