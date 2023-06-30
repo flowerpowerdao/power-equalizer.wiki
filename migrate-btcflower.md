@@ -7,7 +7,7 @@
   - make sure production canister order is kept
   - `getTokens` returns the correct mapping. the `tokenid` (we removed the placeholder logic) is the index where the corresponding NFT should be stored
   - we store this info in `nft.txt`
-  - use `deploy/deploy.ts` script to upload assets, make sure correct order is being use
+  - use `deploy/deploy.ts` script to upload assets, make sure correct order is being used and use metadata from `backup/data/btcflower.json`
 - set `restoreEnabled` to false and redeploy the canister
 - call `initCap`
 
