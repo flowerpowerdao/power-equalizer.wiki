@@ -1,5 +1,5 @@
 ## steps
-- make sure `Env.mo` contains the correct constants
+- make sure `initArgs.did` contains the correct constants
 - make sure assets won't be shuffled or any other changes are triggered by the canister
 - deploy the canister with `restoreEnabled` set to true
 - run the restore script
