@@ -19,6 +19,7 @@ npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_
 ```
 npm run replica && npm run deploy-local && npm run btc-backup && npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_16-20-28.json --pem "$(dfx identity export fpd)" --metadata btcflower_no_mint_number.json
 ```
+### after restore
 - set `restoreEnabled` to false and redeploy the canister
 - call `initCap`
 
