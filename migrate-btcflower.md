@@ -3,6 +3,9 @@
 - make sure assets won't be shuffled or any other changes are triggered by the canister
 - deploy the canister with `restoreEnabled` set to true
 - run the restore script
+  ```
+npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_16-20-28.json --pem "$(dfx identity export fpd)"
+```
 - upload the assets to the canister
   - make sure production canister order is kept
   - `getTokens` returns the correct mapping. the `tokenid` (we removed the placeholder logic) is the index where the corresponding NFT should be stored
