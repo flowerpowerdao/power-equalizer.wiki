@@ -1,4 +1,8 @@
 ## steps
+- run backup script (make sure you are on the `feature/backup-btcflower` branch)
+```
+npm run btc-backup
+```
 - make sure `initArgs.did` contains the correct constants
 - make sure assets won't be shuffled or any other changes are triggered by the canister
 - deploy the canister with `restoreEnabled` set to true
