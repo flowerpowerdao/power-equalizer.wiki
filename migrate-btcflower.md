@@ -6,7 +6,7 @@ npm run btc-backup
 - make sure `initArgs.did` contains the correct constants
 - make sure assets won't be shuffled or any other changes are triggered by the canister
 - deploy the canister with `restoreEnabled` and `legacyPlaceholder` set to true
-- run the restore script
+- run the restore script **on mainnet and replace the file path**
 ```
 npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_16-20-28.json --pem "$(dfx identity export fpd)"
 ```
