@@ -15,7 +15,7 @@ npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_
 npm run replica && npm run deploy-local && npm run btc-backup
 ```
 ```
-npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"
+npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)" --network ic
 ```
 
 ### after restore
