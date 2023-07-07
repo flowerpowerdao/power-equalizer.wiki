@@ -10,11 +10,6 @@ npm run btc-backup
 ```
 npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_16-20-28.json --pem "$(dfx identity export fpd)"
 ```
-- upload the assets to the canister
-  - make sure production canister order is kept
-  - `getTokens` returns the correct mapping. the `tokenid` (we removed the placeholder logic) is the index where the corresponding NFT should be stored
-  - we store this info in `nft.txt`
-  - use `deploy/deploy.ts` script to upload assets, make sure correct order is being used and use metadata from `backup/data/btcflower.json`
 - full flow of the above
 ```
 npm run replica && npm run deploy-local && npm run btc-backup && npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_16-20-28.json --pem "$(dfx identity export fpd)" --metadata btcflower_no_mint_number.json
