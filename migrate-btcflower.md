@@ -1,5 +1,5 @@
 ## steps
-- run backup script (make sure you are on the `feature/backup-btcflower` branch) and **stop the canister**
+- run backup script (make sure you are on the `feature/backup-btcflower` branch) and **stop the canister once completed**
 ```
 npm run btc-backup
 ```
