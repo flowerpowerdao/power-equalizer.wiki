@@ -20,7 +20,8 @@
 1. `npm run replica && npm run deploy-local && npm run btc-backup`
 2. `npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"`
 1. `npm run backup -- --canister-id "$(dfx canister id staging)"`
-1. compare the two backup files with one another
+1. compare the two backup files with one another (use git diff or something similar)
+1. `npm run compare`
 3. remove `restoreEnabled`
 4. `npm run deploy-staging`
 
