@@ -1,6 +1,6 @@
 ## steps mainnet
 ### in `main`
-1. create `initArgs.did`, make sure `restoreEnabled` is set to true
+1. create `initArgs.did`, make sure `restoreEnabled` is set to true and don't forget to set the correct `principal`
 2. add `canister_ids.json`
 ### in `feature/backup-btcflower`
 1. add `btcflower_no_mint_number.json` to `backup/data`
