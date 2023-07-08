@@ -16,8 +16,11 @@
 5. `dfx canister --network ic call production initCap`
 
 ## steps locally
+### in `feature/backup-btcflower`
 1. `npm run replica && npm run deploy-local && npm run btc-backup`
 2. `npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"`
+1. `npm run backup -- --canister-id "$(dfx canister id staging)"`
+1. compare the two backup files with one another
 3. remove `restoreEnabled`
 4. `npm run deploy-staging`
 
