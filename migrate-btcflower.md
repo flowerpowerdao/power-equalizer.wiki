@@ -1,26 +1,25 @@
-## steps
-- run backup script (make sure you are on the `feature/backup-btcflower` branch) and **stop the canister once completed**
-```
-npm run btc-backup
-```
-- make sure `initArgs.did` contains the correct constants
-- make sure assets won't be shuffled or any other changes are triggered by the canister
-- deploy the canister with `restoreEnabled` set to true
-- run the restore script **on mainnet and replace the file path**
-```
-npm run restore -- --canister-id "$(dfx canister id staging)" --file 2023-06-30_16-20-28.json --pem "$(dfx identity export fpd)"
-```
-- full flow of the above
-```
-npm run replica && npm run deploy-local && npm run btc-backup
-```
-```
-npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"
-```
+## steps mainnet
+### in `main`
+1. create `initArgs.did`, make sure `restoreEnabled` is set to true
+2. add `canister_ids.json`
+### in `feature/backup-btcflower`
+1. add `btcflower_no_mint_number.json` to `backup/data`
+1. `npm run btc-backup`
+3. `dfx canister --network ic stop production`
+4. check backup file manually
+### in `main`
+1. `DFX_MOC_PATH="$(vessel bin)/moc" dfx deploy --network ic --argument "$(cat initArgs.did)" production --mode reinstall
+2. `npm run restore -- --canister-id "$(dfx canister id --network ic production)" --file <latest_backup>.json --pem "$(dfx identity export fpd)" --network ic`
+3. remove `restoreEnabled` from `initArgs.did`
+4. `npm run upgrade-production`
+5. `dfx canister --network ic call production initCap`
 
-### after restore
-- set `restoreEnabled` to false and redeploy the canister
-- call `initCap`
+## steps locally
+1.`npm run replica && npm run deploy-local && npm run btc-backup`
+2.`npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"`
+3. remove `restoreEnabled`
+4. `npm run deploy-staging`
+
 
 ## stable state
 ### ✅ ~~`_registryState : [(TokenIndex, AccountIdentifier)]` -> `registry : [(TokenIndex, AccountIdentifier)]`~~
