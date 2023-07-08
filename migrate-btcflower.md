@@ -8,7 +8,7 @@
 3. `dfx canister --network ic stop production`
 4. check backup file manually
 ### in `main`
-1. `DFX_MOC_PATH="$(vessel bin)/moc" dfx deploy --network ic --argument "$(cat initArgs.did)" production --mode reinstall
+1. `DFX_MOC_PATH="$(vessel bin)/moc" dfx deploy --network ic --argument "$(cat initArgs.did)" production --mode reinstall`
 2. `npm run restore -- --canister-id "$(dfx canister id --network ic production)" --file <latest_backup>.json --pem "$(dfx identity export fpd)" --network ic`
 3. remove `restoreEnabled` from `initArgs.did`
 4. `npm run upgrade-production`
