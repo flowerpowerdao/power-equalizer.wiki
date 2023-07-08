@@ -5,7 +5,7 @@
 ### in `feature/backup-btcflower`
 1. add `btcflower_no_mint_number.json` to `backup/data`
 1. `npm run btc-backup`
-3. `dfx canister --network ic stop production`
+3. `dfx canister --network ic stop pk6rk-6aaaa-aaaae-qaazq-cai`
 4. check backup file manually
 ### in `main`
 1. `DFX_MOC_PATH="$(vessel bin)/moc" dfx deploy --network ic --argument "$(cat initArgs.did)" production --mode reinstall`
