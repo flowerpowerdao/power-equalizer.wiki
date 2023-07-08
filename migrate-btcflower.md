@@ -15,8 +15,8 @@
 5. `dfx canister --network ic call production initCap`
 
 ## steps locally
-1.`npm run replica && npm run deploy-local && npm run btc-backup`
-2.`npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"`
+1. `npm run replica && npm run deploy-local && npm run btc-backup`
+2. `npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"`
 3. remove `restoreEnabled`
 4. `npm run deploy-staging`
 
