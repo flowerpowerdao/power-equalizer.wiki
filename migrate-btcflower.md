@@ -23,7 +23,7 @@
 1. compare the two backup files with one another (use git diff or something similar)
 1. `npm run compare`
 3. remove `restoreEnabled`
-4. `npm run deploy-staging`
+4. `npm run upgrade:staging`
 
 
 ## stable state
