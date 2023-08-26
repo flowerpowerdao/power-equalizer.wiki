@@ -3,8 +3,8 @@
 1. create `initArgs.did`, make sure `restoreEnabled` is set to true and don't forget to set the correct `principal`
 2. add `canister_ids.json` (make mainnet canister `production`)
 ### in `feature/ethflower-backup`
-1. add `ethflower.json` to `backup/data`
-1. `npm run eth-backup`
+1. add `icpflower.json` to `backup/data`
+1. `npm run icp-backup`
 3. `dfx canister --network ic stop production`
 4. check backup file manually
 ### in `main`
