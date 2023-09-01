@@ -2,7 +2,7 @@
 ### in `main`
 1. create `initArgs.did`, make sure `restoreEnabled` is set to true and don't forget to set the correct `principal`
 2. add `canister_ids.json` (make mainnet canister `production`)
-### in `feature/ethflower-backup`
+### in `feature/icp-backup`
 1. add `icpflower.json` to `backup/data`
 1. `npm run icp-backup`
 3. `dfx canister --network ic stop production`
@@ -16,8 +16,8 @@
 5. `dfx canister --network ic call production initCap`
 
 ## steps locally
-### in `feature/ethflower-backup`
-1. `npm run replica && npm run deploy-local && npm run eth-backup`
+### in `feature/icpflower-backup`
+1. `npm run replica && npm run deploy-local && npm run icp-backup`
 2. `npm run restore -- --canister-id "$(dfx canister id staging)" --file <latest_backup>.json --pem "$(dfx identity export fpd)"`
 1. `npm run backup -- --canister-id "$(dfx canister id staging)"`
 1. compare the two backup files with one another (use git diff or something similar)
