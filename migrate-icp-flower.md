@@ -2,6 +2,7 @@
 ### in `main`
 1. create `initArgs.did`, make sure `restoreEnabled` is set to true and don't forget to set the correct `principal`
 2. add `canister_ids.json` (make mainnet canister `production`)
+3. remove both files from `.gitignore`
 ### in `feature/icp-backup`
 1. add `icpflower.json` to `backup/data`
 1. `npm run icp-backup`
