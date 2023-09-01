@@ -4,7 +4,7 @@
 2. add `canister_ids.json` (make mainnet canister `production`)
 3. remove both files from `.gitignore`
 ### in `feature/icp-backup`
-1. add `icpflower.json` to `backup/data`
+1. add `metadata.json` to `backup/data`
 1. `npm run icp-backup`
 3. `dfx canister --network ic stop production`
 4. check backup file manually
